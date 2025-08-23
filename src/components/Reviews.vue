@@ -1,8 +1,8 @@
 <template>
-  <section class="py-20 px-4 bg-gradient-to-r from-bdsm-purple/10 to-bdsm-red/10">
+  <section class="py-20 px-4 bg-gradient-to-r from-bdsm-purple/10 to-bdsm-red/10 relative z-10">
     <div class="max-w-7xl mx-auto">
       <h2 class="section-title text-center">What Our Guests Say</h2>
-      <p class="text-xl text-white text-center mb-16 max-w-3xl mx-auto">
+      <p class="text-xl text-white text-center mb-16 max-w-3xl mx-auto italic">
         Don't just take our word for it. Here's what our valued guests have to say about their experiences.
       </p>
       

@@ -7,18 +7,28 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint --ext .js,.vue src",
+    "format": "prettier --write .",
+    "prepare": "husky"
   },
   "dependencies": {
+    "@vercel/analytics": "^1.5.0",
+    "pinia": "^2.1.6",
+    "stripe": "^14.25.0",
     "vue": "^3.3.4",
-    "vue-router": "^4.2.4",
-    "pinia": "^2.1.6"
+    "vue-router": "^4.2.4"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^4.3.4",
-    "vite": "^4.4.9",
+    "@vue/eslint-config-prettier": "^9.0.0",
     "autoprefixer": "^10.4.15",
+    "eslint": "^8.57.0",
+    "eslint-plugin-vue": "^9.26.0",
+    "husky": "^9.0.11",
     "postcss": "^8.4.29",
-    "tailwindcss": "^3.3.3"
+    "prettier": "^3.3.3",
+    "tailwindcss": "^3.3.3",
+    "vite": "^4.4.9"
   }
-} 
+}

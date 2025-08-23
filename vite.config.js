@@ -4,7 +4,7 @@ import { resolve } from 'path'
 
 export default defineConfig({
   plugins: [vue()],
-  base: './', // Relative paths for deployment
+  base: '/', // Use absolute paths so assets load on nested routes
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

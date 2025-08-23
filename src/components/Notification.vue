@@ -8,7 +8,7 @@
     leave-to-class="transform opacity-0 scale-95"
   >
     <div 
-      v-if="show"
+      v-if="isVisible"
       :class="`fixed top-4 right-4 z-50 max-w-sm w-full bg-white shadow-lg rounded-lg pointer-events-auto ring-1 ring-black ring-opacity-5 overflow-hidden ${typeClasses}`"
     >
       <div class="p-4">
@@ -17,8 +17,8 @@
             <component :is="iconComponent" class="w-6 h-6" />
           </div>
           <div class="ml-3 w-0 flex-1 pt-0.5">
-            <p class="text-sm font-medium text-gray-900">{{ title }}</p>
-            <p v-if="message" class="mt-1 text-sm text-gray-500">{{ message }}</p>
+            <p class="text-sm font-medium text-gray-900">{{ currentTitle }}</p>
+            <p v-if="currentMessage" class="mt-1 text-sm text-gray-500">{{ currentMessage }}</p>
           </div>
           <div class="ml-4 flex-shrink-0 flex">
             <button
@@ -40,35 +40,12 @@
 <script>
 export default {
   name: 'Notification',
-  props: {
-    show: {
-      type: Boolean,
-      default: false
-    },
-    type: {
-      type: String,
-      default: 'info',
-      validator: value => ['success', 'error', 'warning', 'info'].includes(value)
-    },
-    title: {
-      type: String,
-      required: true
-    },
-    message: {
-      type: String,
-      default: ''
-    },
-    duration: {
-      type: Number,
-      default: 5000
-    },
-    autoClose: {
-      type: Boolean,
-      default: true
-    }
-  },
   data() {
     return {
+      isVisible: false,
+      currentTitle: '',
+      currentMessage: '',
+      currentType: 'info',
       timeout: null
     }
   },
@@ -80,7 +57,7 @@ export default {
         warning: 'border-l-4 border-yellow-400',
         info: 'border-l-4 border-blue-400'
       }
-      return classes[this.type] || classes.info
+      return classes[this.currentType] || classes.info
     },
     iconComponent() {
       const icons = {
@@ -89,27 +66,32 @@ export default {
         warning: 'WarningIcon',
         info: 'InfoIcon'
       }
-      return icons[this.type] || icons.info
-    }
-  },
-  watch: {
-    show(newVal) {
-      if (newVal && this.autoClose) {
-        this.startAutoClose()
-      }
+      return icons[this.currentType] || icons.info
     }
   },
   methods: {
-    close() {
-      this.$emit('close')
-    },
-    startAutoClose() {
+    show(message, type = 'success') {
+      this.currentMessage = message
+      this.currentTitle = type === 'success' ? 'Success' : 
+                          type === 'error' ? 'Error' : 
+                          type === 'warning' ? 'Warning' : 'Info'
+      this.currentType = type
+      this.isVisible = true
+      
+      // Auto-close after 5 seconds
       if (this.timeout) {
         clearTimeout(this.timeout)
       }
       this.timeout = setTimeout(() => {
         this.close()
-      }, this.duration)
+      }, 5000)
+    },
+    close() {
+      this.isVisible = false
+      if (this.timeout) {
+        clearTimeout(this.timeout)
+        this.timeout = null
+      }
     }
   },
   beforeDestroy() {
@@ -134,7 +116,6 @@ const ErrorIcon = {
   template: `
     <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-    </svg>
   `
 }
 

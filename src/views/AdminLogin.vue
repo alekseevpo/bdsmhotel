@@ -18,10 +18,12 @@
         <form @submit.prevent="handleLogin" class="space-y-6">
           <!-- Username -->
           <div>
-            <label class="block text-white font-medium mb-2">Username</label>
+            <label for="adminUsername" class="block text-white font-medium mb-2">Username</label>
             <input
               v-model="username"
               type="text"
+              id="adminUsername"
+              name="username"
               class="input-field w-full"
               placeholder="Enter your username"
               required
@@ -30,11 +32,13 @@
 
           <!-- Password -->
           <div>
-            <label class="block text-white font-medium mb-2">Password</label>
+            <label for="adminPassword" class="block text-white font-medium mb-2">Password</label>
             <div class="relative">
               <input
                 v-model="password"
                 type="password"
+                id="adminPassword"
+                name="password"
                 class="input-field w-full pr-12"
                 placeholder="Enter your password"
                 required
@@ -85,10 +89,12 @@
         <form @submit.prevent="handleForgotPassword" class="space-y-6">
           <!-- Email -->
           <div>
-            <label class="block text-white font-medium mb-2">Email Address</label>
+            <label for="adminEmail" class="block text-white font-medium mb-2">Email Address</label>
             <input
               v-model="email"
               type="email"
+              id="adminEmail"
+              name="email"
               class="input-field w-full"
               placeholder="Enter your email"
               required

@@ -21,19 +21,23 @@
             <form @submit.prevent="handleSubmit" class="space-y-6">
               <div class="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-white font-medium mb-2">First Name</label>
+                  <label for="contactFirstName" class="block text-white font-medium mb-2">First Name</label>
                   <input 
                     v-model="formData.firstName" 
                     type="text" 
+                    id="contactFirstName"
+                    name="firstName"
                     class="input-field"
                     required
                   >
                 </div>
                 <div>
-                  <label class="block text-white font-medium mb-2">Last Name</label>
+                  <label for="contactLastName" class="block text-white font-medium mb-2">Last Name</label>
                   <input 
                     v-model="formData.lastName" 
                     type="text" 
+                    id="contactLastName"
+                    name="lastName"
                     class="input-field"
                     required
                   >
@@ -41,28 +45,34 @@
               </div>
               
               <div>
-                <label class="block text-white font-medium mb-2">Email</label>
+                <label for="contactEmail" class="block text-white font-medium mb-2">Email</label>
                 <input 
                   v-model="formData.email" 
                   type="email" 
+                  id="contactEmail"
+                  name="email"
                   class="input-field"
                   required
                 >
               </div>
               
               <div>
-                <label class="block text-white font-medium mb-2">Phone (Optional)</label>
+                <label for="contactPhone" class="block text-white font-medium mb-2">Phone (Optional)</label>
                 <input 
                   v-model="formData.phone" 
                   type="tel" 
+                  id="contactPhone"
+                  name="phone"
                   class="input-field"
                 >
               </div>
               
               <div>
-                <label class="block text-white font-medium mb-2">Subject</label>
+                <label for="contactSubject" class="block text-white font-medium mb-2">Subject</label>
                 <select 
                   v-model="formData.subject" 
+                  id="contactSubject"
+                  name="subject"
                   class="select-field"
                   required
                 >
@@ -77,10 +87,12 @@
               </div>
               
               <div>
-                <label class="block text-white font-medium mb-2">Message</label>
+                <label for="contactMessage" class="block text-white font-medium mb-2">Message</label>
                 <textarea 
                   v-model="formData.message" 
                   rows="6" 
+                  id="contactMessage"
+                  name="message"
                   class="textarea-field"
                   placeholder="Tell us how we can help you..."
                   required
