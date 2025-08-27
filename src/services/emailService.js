@@ -5,12 +5,12 @@ export class EmailService {
   constructor() {
     // Owner email address
     this.ownerEmail = 'owner@luxurybdsm.com'
-    
+
     // Email service configuration (mock)
     this.config = {
       apiKey: import.meta.env.VITE_EMAIL_API_KEY || 'mock-key',
       fromEmail: 'noreply@luxurybdsm.com',
-      fromName: 'Luxury BDSM Hotel'
+      fromName: 'Luxury BDSM Hotel',
     }
   }
 
@@ -18,30 +18,29 @@ export class EmailService {
   async sendCustomerConfirmation(bookingData) {
     try {
       console.log('Sending customer confirmation email to:', bookingData.email)
-      
+
       // Mock email sending - in production this would call your email service
-      const emailData = {
-        to: bookingData.email,
-        subject: 'Booking Confirmation - Luxury BDSM Hotel',
-        template: 'customer-booking-confirmation',
-        data: {
-          customerName: `${bookingData.firstName} ${bookingData.lastName}`,
-          roomName: bookingData.roomName,
-          checkInDate: bookingData.checkIn,
-          duration: bookingData.duration,
-          totalAmount: bookingData.totalAmount,
-          additionalEquipment: bookingData.additionalEquipment,
-          specialRequests: bookingData.specialRequests,
-          bookingId: this.generateBookingId()
-        }
-      }
-      
+      // const emailData = {
+      //   to: bookingData.email,
+      //   subject: 'Booking Confirmation - Luxury BDSM Hotel',
+      //   template: 'customer-booking-confirmation',
+      //   data: {
+      //     customerName: `${bookingData.firstName} ${bookingData.lastName}`,
+      //     roomName: bookingData.roomName,
+      //     checkInDate: bookingData.checkIn,
+      //     duration: bookingData.duration,
+      //     totalAmount: bookingData.totalAmount,
+      //     additionalEquipment: bookingData.additionalEquipment,
+      //     specialRequests: bookingData.specialRequests,
+      //     bookingId: this.generateBookingId(),
+      //   },
+      // }
+
       // Simulate API call delay
       await new Promise(resolve => setTimeout(resolve, 1000))
-      
+
       console.log('Customer confirmation email sent successfully')
       return { success: true, messageId: this.generateMessageId() }
-      
     } catch (error) {
       console.error('Error sending customer confirmation email:', error)
       throw new Error('Failed to send customer confirmation email')
@@ -49,35 +48,34 @@ export class EmailService {
   }
 
   // Send booking notification to owner
-  async sendOwnerNotification(bookingData) {
+  async sendOwnerNotification(_bookingData) {
     try {
       console.log('Sending owner notification email to:', this.ownerEmail)
-      
+
       // Mock email sending - in production this would call your email service
-      const emailData = {
-        to: this.ownerEmail,
-        subject: 'New Booking Received - Luxury BDSM Hotel',
-        template: 'owner-booking-notification',
-        data: {
-          customerName: `${bookingData.firstName} ${bookingData.lastName}`,
-          customerEmail: bookingData.email,
-          customerPhone: bookingData.phone,
-          roomName: bookingData.roomName,
-          checkInDate: bookingData.checkIn,
-          duration: bookingData.duration,
-          totalAmount: bookingData.totalAmount,
-          additionalEquipment: bookingData.additionalEquipment,
-          specialRequests: bookingData.specialRequests,
-          bookingId: this.generateBookingId()
-        }
-      }
-      
+      // const emailData = {
+      //   to: this.ownerEmail,
+      //   subject: 'New Booking Received - Luxury BDSM Hotel',
+      //   template: 'owner-booking-notification',
+      //   data: {
+      //     customerName: `${bookingData.firstName} ${bookingData.lastName}`,
+      //     customerEmail: bookingData.email,
+      //     customerPhone: bookingData.phone,
+      //     roomName: bookingData.roomName,
+      //     checkInDate: bookingData.checkIn,
+      //     duration: bookingData.duration,
+      //     totalAmount: bookingData.totalAmount,
+      //     additionalEquipment: bookingData.additionalEquipment,
+      //     specialRequests: bookingData.specialRequests,
+      //     bookingId: this.generateBookingId(),
+      //   },
+      // }
+
       // Simulate API call delay
       await new Promise(resolve => setTimeout(resolve, 1000))
-      
+
       console.log('Owner notification email sent successfully')
       return { success: true, messageId: this.generateMessageId() }
-      
     } catch (error) {
       console.error('Error sending owner notification email:', error)
       throw new Error('Failed to send owner notification email')
@@ -102,13 +100,13 @@ export class EmailService {
       'customer-booking-confirmation': {
         subject: 'Booking Confirmation - Luxury BDSM Hotel',
         html: this.getCustomerEmailTemplate(),
-        text: this.getCustomerEmailTextTemplate()
+        text: this.getCustomerEmailTextTemplate(),
       },
       'owner-booking-notification': {
         subject: 'New Booking Received - Luxury BDSM Hotel',
         html: this.getOwnerEmailTemplate(),
-        text: this.getOwnerEmailTextTemplate()
-      }
+        text: this.getOwnerEmailTextTemplate(),
+      },
     }
   }
 
@@ -273,4 +271,4 @@ export class EmailService {
 }
 
 // Export singleton instance
-export const emailService = new EmailService() 
+export const emailService = new EmailService()

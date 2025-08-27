@@ -3,7 +3,9 @@
     <div class="container mx-auto px-4 py-16">
       <!-- Header -->
       <div class="text-center mb-16">
-        <div class="w-24 h-24 mx-auto bg-red-600/20 rounded-full flex items-center justify-center mb-6">
+        <div
+          class="w-24 h-24 mx-auto bg-red-600/20 rounded-full flex items-center justify-center mb-6"
+        >
           <span class="text-4xl">🚫</span>
         </div>
         <h1 class="text-4xl md:text-6xl font-elegant font-bold text-red-400 mb-4">
@@ -23,8 +25,8 @@
             Age Restriction Notice
           </h2>
           <p class="text-lg text-red-200 leading-relaxed">
-            This website contains adult content and is intended for individuals 18 years of age or older. 
-            By accessing this site, you confirm that you are at least 18 years old.
+            This website contains adult content and is intended for individuals 18 years of age or
+            older. By accessing this site, you confirm that you are at least 18 years old.
           </p>
         </div>
 
@@ -86,19 +88,19 @@
         <div class="bg-bdsm-dark/50 border border-bdsm-gold/30 rounded-2xl p-8 mt-12 text-center">
           <h3 class="text-2xl font-bold text-bdsm-gold mb-4">Need Help?</h3>
           <p class="text-gray-300 mb-6">
-            If you have questions about our terms or believe there's an error with age verification, 
+            If you have questions about our terms or believe there's an error with age verification,
             please contact our support team.
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <button 
-              @click="goToContact"
+            <button
               class="bg-bdsm-gold hover:bg-bdsm-gold/80 text-black font-bold py-3 px-6 rounded-xl transition-all duration-300"
+              @click="goToContact"
             >
               Contact Support
             </button>
-            <button 
+            <button
+              class="btn-primary px-6 py-3 text-lg font-semibold rounded-lg bg-bdsm-gold text-bdsm-dark hover:bg-bdsm-gold/80 transition-all duration-300 transform hover:scale-105"
               @click="goBack"
-              class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300"
             >
               Go Back
             </button>
@@ -108,8 +110,8 @@
         <!-- Footer Note -->
         <div class="text-center mt-12 text-gray-400 text-sm">
           <p>
-            Last updated: {{ new Date().toLocaleDateString() }} | 
-            Luxury BDSM Hotel - Terms of Service
+            Last updated: {{ new Date().toLocaleDateString() }} | Luxury BDSM Hotel - Terms of
+            Service
           </p>
         </div>
       </div>
@@ -126,8 +128,8 @@ export default {
     },
     goBack() {
       this.$router.go(-1)
-    }
-  }
+    },
+  },
 }
 </script>
 
@@ -151,13 +153,13 @@ export default {
   .container {
     padding: 1rem;
   }
-  
+
   h1 {
     font-size: 2.5rem;
   }
-  
+
   .space-y-8 > div {
     padding: 1rem;
   }
 }
-</style> 
+</style>

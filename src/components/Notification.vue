@@ -7,7 +7,7 @@
     leave-from-class="transform opacity-100 scale-100"
     leave-to-class="transform opacity-0 scale-95"
   >
-    <div 
+    <div
       v-if="isVisible"
       :class="`fixed top-4 right-4 z-50 max-w-sm w-full bg-white shadow-lg rounded-lg pointer-events-auto ring-1 ring-black ring-opacity-5 overflow-hidden ${typeClasses}`"
     >
@@ -22,12 +22,16 @@
           </div>
           <div class="ml-4 flex-shrink-0 flex">
             <button
-              @click="close"
               class="bg-white rounded-md inline-flex text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+              @click="close"
             >
               <span class="sr-only">Close</span>
               <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                <path
+                  fill-rule="evenodd"
+                  d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                  clip-rule="evenodd"
+                />
               </svg>
             </button>
           </div>
@@ -46,7 +50,7 @@ export default {
       currentTitle: '',
       currentMessage: '',
       currentType: 'info',
-      timeout: null
+      timeout: null,
     }
   },
   computed: {
@@ -55,7 +59,7 @@ export default {
         success: 'border-l-4 border-green-400',
         error: 'border-l-4 border-red-400',
         warning: 'border-l-4 border-yellow-400',
-        info: 'border-l-4 border-blue-400'
+        info: 'border-l-4 border-blue-400',
       }
       return classes[this.currentType] || classes.info
     },
@@ -64,20 +68,30 @@ export default {
         success: 'SuccessIcon',
         error: 'ErrorIcon',
         warning: 'WarningIcon',
-        info: 'InfoIcon'
+        info: 'InfoIcon',
       }
       return icons[this.currentType] || icons.info
+    },
+  },
+  beforeUnmount() {
+    if (this.timeout) {
+      clearTimeout(this.timeout)
     }
   },
   methods: {
     show(message, type = 'success') {
       this.currentMessage = message
-      this.currentTitle = type === 'success' ? 'Success' : 
-                          type === 'error' ? 'Error' : 
-                          type === 'warning' ? 'Warning' : 'Info'
+      this.currentTitle =
+        type === 'success'
+          ? 'Success'
+          : type === 'error'
+            ? 'Error'
+            : type === 'warning'
+              ? 'Warning'
+              : 'Info'
       this.currentType = type
       this.isVisible = true
-      
+
       // Auto-close after 5 seconds
       if (this.timeout) {
         clearTimeout(this.timeout)
@@ -92,46 +106,11 @@ export default {
         clearTimeout(this.timeout)
         this.timeout = null
       }
-    }
+    },
   },
-  beforeDestroy() {
-    if (this.timeout) {
-      clearTimeout(this.timeout)
-    }
-  }
 }
 </script>
 
 <script setup>
-// Icon components
-const SuccessIcon = {
-  template: `
-    <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-    </svg>
-  `
-}
-
-const ErrorIcon = {
-  template: `
-    <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-  `
-}
-
-const WarningIcon = {
-  template: `
-    <svg class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
-    </svg>
-  `
-}
-
-const InfoIcon = {
-  template: `
-    <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-    </svg>
-  `
-}
-</script> 
+// Icon components - removed as they are not used in this component
+</script>

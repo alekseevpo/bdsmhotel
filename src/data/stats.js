@@ -8,7 +8,7 @@ export const stats = [
     icon: 'guest',
     color: 'gold',
     isActive: true,
-    order: 1
+    order: 1,
   },
   {
     id: 2,
@@ -19,7 +19,7 @@ export const stats = [
     icon: 'satisfaction',
     color: 'purple',
     isActive: true,
-    order: 2
+    order: 2,
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ export const stats = [
     icon: 'room',
     color: 'burgundy',
     isActive: true,
-    order: 3
+    order: 3,
   },
   {
     id: 4,
@@ -41,8 +41,8 @@ export const stats = [
     icon: 'calendar',
     color: 'red',
     isActive: true,
-    order: 4
-  }
+    order: 4,
+  },
 ]
 
 export const additionalStats = [
@@ -52,7 +52,7 @@ export const additionalStats = [
     label: 'Support Available',
     color: 'green',
     isActive: true,
-    order: 1
+    order: 1,
   },
   {
     id: 'discretion',
@@ -60,7 +60,7 @@ export const additionalStats = [
     label: 'Discretion Guaranteed',
     color: 'blue',
     isActive: true,
-    order: 2
+    order: 2,
   },
   {
     id: 'rating',
@@ -68,8 +68,8 @@ export const additionalStats = [
     label: 'Guest Rating',
     color: 'gold',
     isActive: true,
-    order: 3
-  }
+    order: 3,
+  },
 ]
 
 // Storage keys
@@ -98,7 +98,7 @@ const loadAdditionalStatsFromStorage = () => {
 }
 
 // Save stats to localStorage
-export const saveStatsToStorage = (newStats) => {
+export const saveStatsToStorage = newStats => {
   try {
     localStorage.setItem(STATS_STORAGE_KEY, JSON.stringify(newStats))
   } catch (e) {
@@ -106,7 +106,7 @@ export const saveStatsToStorage = (newStats) => {
   }
 }
 
-export const saveAdditionalStatsToStorage = (newStats) => {
+export const saveAdditionalStatsToStorage = newStats => {
   try {
     localStorage.setItem(ADDITIONAL_STATS_STORAGE_KEY, JSON.stringify(newStats))
   } catch (e) {
@@ -133,12 +133,12 @@ export const getActiveAdditionalStats = () => {
   return currentStats.filter(stat => stat.isActive).sort((a, b) => a.order - b.order)
 }
 
-export const getStatById = (id) => {
+export const getStatById = id => {
   const currentStats = getCurrentStats()
   return currentStats.find(stat => stat.id === id)
 }
 
-export const getAdditionalStatById = (id) => {
+export const getAdditionalStatById = id => {
   const currentStats = getCurrentAdditionalStats()
   return currentStats.find(stat => stat.id === id)
 }
@@ -170,4 +170,4 @@ export const updateAdditionalStat = (id, updates) => {
 export const resetStatsToDefaults = () => {
   saveStatsToStorage(stats)
   saveAdditionalStatsToStorage(additionalStats)
-} 
+}

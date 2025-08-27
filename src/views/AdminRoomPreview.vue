@@ -17,7 +17,15 @@
             <img :src="activeImage" :alt="`${room.name} photo`" class="w-full h-96 object-cover" />
           </div>
           <div class="grid grid-cols-4 gap-2">
-            <img v-for="(img, i) in galleryImages" :key="i" :src="img" :alt="`${room.name} ${i+1}`" class="h-16 w-full object-cover rounded cursor-pointer border border-transparent hover:border-bdsm-gold/50" @click="current = i" loading="lazy" />
+            <img
+              v-for="(img, i) in galleryImages"
+              :key="i"
+              :src="img"
+              :alt="`${room.name} ${i + 1}`"
+              class="h-16 w-full object-cover rounded cursor-pointer border border-transparent hover:border-bdsm-gold/50"
+              loading="lazy"
+              @click="current = i"
+            />
           </div>
         </div>
 
@@ -37,10 +45,16 @@
           </p>
 
           <div class="space-y-4 mb-6">
-            <div class="text-white"><span class="text-gray-400">Size:</span> {{ room.size }} m²</div>
-            <div class="text-white"><span class="text-gray-400">Max guests:</span> {{ room.maxGuests }}</div>
+            <div class="text-white">
+              <span class="text-gray-400">Size:</span> {{ room.size }} m²
+            </div>
+            <div class="text-white">
+              <span class="text-gray-400">Max guests:</span> {{ room.maxGuests }}
+            </div>
             <div class="text-white"><span class="text-gray-400">Floor:</span> {{ room.floor }}</div>
-            <div class="text-white"><span class="text-gray-400">Room number:</span> {{ room.roomNumber }}</div>
+            <div class="text-white">
+              <span class="text-gray-400">Room number:</span> {{ room.roomNumber }}
+            </div>
           </div>
 
           <div class="mb-6">
@@ -52,10 +66,14 @@
 
           <div class="p-4 bg-bdsm-gold/10 rounded-lg border border-bdsm-gold/30">
             <div class="text-sm text-gray-300">
-              Хотите сделать идеальный и экстравагантрый подарок? Подарите сертификат сейчас! 
-              <span class="text-bdsm-gold font-semibold">Покупая сертификат вы получите памятную NFT.</span>
+              Хотите сделать идеальный и экстравагантрый подарок? Подарите сертификат сейчас!
+              <span class="text-bdsm-gold font-semibold"
+                >Покупая сертификат вы получите памятную NFT.</span
+              >
             </div>
-            <router-link to="/certificates" class="btn-primary mt-3 inline-block">К сертификатам</router-link>
+            <router-link to="/certificates" class="btn-primary mt-3 inline-block"
+              >К сертификатам</router-link
+            >
           </div>
         </div>
       </div>
@@ -72,7 +90,7 @@ export default {
   data() {
     return {
       room: null,
-      current: 0
+      current: 0,
     }
   },
   computed: {
@@ -87,7 +105,14 @@ export default {
     },
     coreEquipment() {
       // heuristic list for display
-      const defaults = ['Крест святого Андрея', 'Флоггеры и кропы', 'Наручники и манжеты', 'Пэделы и порки-банч', 'Спредер-бар', 'Рестрейнт-система']
+      const defaults = [
+        'Крест святого Андрея',
+        'Флоггеры и кропы',
+        'Наручники и манжеты',
+        'Пэделы и порки-банч',
+        'Спредер-бар',
+        'Рестрейнт-система',
+      ]
       // try to infer from features/amenities
       return defaults
     },
@@ -96,38 +121,53 @@ export default {
       // Curated BDSM-themed description using safe terminology
       const base = `Эта локация создана для изысканной дисциплины и чувственной игры властью. Пространство сочетает комфорт и функциональность: устойчивые точки фиксации, зона для флоггинга и порок, регулируемый свет и саундскейпы для правильного сеттинга. Безопасность прежде всего: быстрые релизы на манжетах, дезинфекция оборудования и продуманный афтеркер с мягким светом и теплым душем.`
       return base
-    }
+    },
   },
   mounted() {
     const id = String(this.$route.params.id || '').toLowerCase()
     const deleted = new Set(loadDeletedRooms() || [])
     const overrides = loadRoomOverrides() || {}
     const inAdded = (loadAddedRooms() || []).find(r => String(r.id || '').toLowerCase() === id)
-    const inBaseRaw = getRoomById(id) || baseRooms.find(r => String(r.id || '').toLowerCase() === id)
-    const inBase = inBaseRaw && !deleted.has(inBaseRaw.id)
-      ? {
-          ...inBaseRaw,
-          pricePerNight: overrides[inBaseRaw.id]?.pricePerNight ?? inBaseRaw.pricePerNight,
-          pricePerHour: overrides[inBaseRaw.id]?.pricePerHour ?? inBaseRaw.pricePerHour,
-          image: overrides[inBaseRaw.id]?.image ?? inBaseRaw.image,
-          shortDescription: overrides[inBaseRaw.id]?.shortDescription ?? inBaseRaw.shortDescription,
-          features: overrides[inBaseRaw.id]?.features ?? inBaseRaw.features,
-          discount: overrides[inBaseRaw.id]?.discount ?? inBaseRaw.discount,
-          isSpecialOffer: overrides[inBaseRaw.id]?.isSpecialOffer ?? inBaseRaw.isSpecialOffer,
-          level: overrides[inBaseRaw.id]?.level ?? inBaseRaw.level,
-          category: overrides[inBaseRaw.id]?.category ?? inBaseRaw.category
-        }
-      : null
+    const inBaseRaw =
+      getRoomById(id) || baseRooms.find(r => String(r.id || '').toLowerCase() === id)
+    const inBase =
+      inBaseRaw && !deleted.has(inBaseRaw.id)
+        ? {
+            ...inBaseRaw,
+            pricePerNight: overrides[inBaseRaw.id]?.pricePerNight ?? inBaseRaw.pricePerNight,
+            pricePerHour: overrides[inBaseRaw.id]?.pricePerHour ?? inBaseRaw.pricePerHour,
+            image: overrides[inBaseRaw.id]?.image ?? inBaseRaw.image,
+            shortDescription:
+              overrides[inBaseRaw.id]?.shortDescription ?? inBaseRaw.shortDescription,
+            features: overrides[inBaseRaw.id]?.features ?? inBaseRaw.features,
+            discount: overrides[inBaseRaw.id]?.discount ?? inBaseRaw.discount,
+            isSpecialOffer: overrides[inBaseRaw.id]?.isSpecialOffer ?? inBaseRaw.isSpecialOffer,
+            level: overrides[inBaseRaw.id]?.level ?? inBaseRaw.level,
+            category: overrides[inBaseRaw.id]?.category ?? inBaseRaw.category,
+          }
+        : null
     this.room = inAdded || inBase
-  }
+  },
 }
 </script>
 
 <style scoped>
-.badge { @apply px-2 py-1 rounded-full text-xs font-medium; }
-.badge-beginner { @apply bg-green-500 text-white; }
-.badge-intermediate { @apply bg-blue-500 text-white; }
-.badge-advanced { @apply bg-purple-500 text-white; }
-.badge-luxury { @apply bg-orange-500 text-white; }
-.badge-ultimate { @apply bg-red-500 text-white; }
-</style> 
+.badge {
+  @apply px-2 py-1 rounded-full text-xs font-medium;
+}
+.badge-beginner {
+  @apply bg-green-500 text-white;
+}
+.badge-intermediate {
+  @apply bg-blue-500 text-white;
+}
+.badge-advanced {
+  @apply bg-purple-500 text-white;
+}
+.badge-luxury {
+  @apply bg-orange-500 text-white;
+}
+.badge-ultimate {
+  @apply bg-red-500 text-white;
+}
+</style>

@@ -1,5 +1,7 @@
 <template>
+  <div class="vercel-analytics">
   <!-- Компонент не имеет визуального представления -->
+  </div>
 </template>
 
 <script>
@@ -26,12 +28,12 @@ export default {
         if (window.va) {
           clearInterval(checkInterval)
           console.log('✅ Vercel Analytics loaded successfully')
-          
+
           // Отправляем initial pageview
           window.va('send', 'pageview')
-          
+
           // Отслеживаем изменения маршрутов
-          this.$router.afterEach((to) => {
+          this.$router.afterEach(to => {
             window.va('send', 'pageview', { url: to.fullPath })
           })
         }
@@ -44,7 +46,7 @@ export default {
           console.warn('⚠️ Vercel Analytics not loaded within 10 seconds')
         }
       }, 10000)
-    }
-  }
+    },
+  },
 }
-</script> 
+</script>

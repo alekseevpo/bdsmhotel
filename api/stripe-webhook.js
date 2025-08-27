@@ -5,7 +5,9 @@ async function getRawBody(req) {
     try {
       let data = ''
       req.setEncoding('utf8')
-      req.on('data', chunk => { data += chunk })
+      req.on('data', chunk => {
+        data += chunk
+      })
       req.on('end', () => resolve(data))
       req.on('error', reject)
     } catch (e) {
@@ -36,7 +38,8 @@ export default async function handler(req, res) {
         rawBody = await getRawBody(req)
       } catch (_) {}
       if (!rawBody) {
-        rawBody = req.body && typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {})
+        rawBody =
+          req.body && typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {})
       }
       try {
         event = stripe.webhooks.constructEvent(rawBody, sig, webhookSecret)
@@ -56,7 +59,7 @@ export default async function handler(req, res) {
         email: session.customer_email,
         amount_total: session.amount_total,
         currency: session.currency,
-        metadata: session.metadata || {}
+        metadata: session.metadata || {},
       })
       // TODO: mark booking as paid and send emails
     }
@@ -66,4 +69,4 @@ export default async function handler(req, res) {
     console.error('Webhook handler error:', error)
     res.status(500).json({ error: 'Webhook handler failed' })
   }
-} 
+}

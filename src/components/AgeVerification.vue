@@ -3,13 +3,13 @@
   <div v-if="ageVerified === null" class="age-verification-loading">
     <div class="loading-spinner"></div>
   </div>
-  
+
   <!-- Age verification modal -->
   <transition name="age-verification" appear>
     <div v-if="ageVerified === false" class="age-verification-overlay">
       <!-- Background Fade -->
       <div class="background-fade"></div>
-      
+
       <!-- Main Modal -->
       <div class="age-verification-modal">
         <!-- Logo Section -->
@@ -26,36 +26,32 @@
           <h2 class="question-title">Age Verification Required</h2>
           <p class="question-text">
             You must be at least 18 years old to access this website.
-            <br><br>
-            <span class="highlight-text">
-              Are you at least 18 years old?
-            </span>
+            <br /><br />
+            <span class="highlight-text"> Are you at least 18 years old? </span>
           </p>
         </div>
 
         <!-- Action Buttons -->
         <div class="action-buttons">
           <button
+            class="btn-primary px-6 py-3 text-lg font-semibold rounded-lg bg-bdsm-gold text-bdsm-dark hover:bg-bdsm-gold/80 transition-all duration-300 transform hover:scale-105"
             @click="verifyAge(true)"
-            class="btn-verify btn-yes"
           >
-            <span class="btn-icon">✅</span>
-            <span class="btn-text">Yes, I am 18 or older</span>
+            Yes, I am 18 or older
           </button>
-          
           <button
+            class="btn-secondary px-6 py-3 text-lg font-semibold rounded-lg bg-transparent text-white border-2 border-white/30 hover:border-white/50 hover:bg-white/10 transition-all duration-300 transform hover:scale-105"
             @click="verifyAge(false)"
-            class="btn-verify btn-no"
           >
-            <span class="btn-icon">❌</span>
-            <span class="btn-text">No, I am under 18</span>
+            No, I am under 18
           </button>
         </div>
 
         <!-- Warning -->
         <div class="warning-section">
           <p class="warning-text">
-            ⚠️ This website contains adult content and is intended for individuals 18 years of age or older.
+            ⚠️ This website contains adult content and is intended for individuals 18 years of age
+            or older.
           </p>
         </div>
 
@@ -63,16 +59,8 @@
         <div v-if="isDevelopment" class="dev-tools">
           <p class="dev-title">🔧 Developer Tools (только для тестирования)</p>
           <div class="dev-buttons">
-            <button
-              @click="clearCookies"
-              class="btn-dev"
-            >
-              🗑️ Clear Age Verification
-            </button>
-            <button
-              @click="showAgeVerification"
-              class="btn-dev btn-show"
-            >
+            <button class="btn-dev" @click="clearCookies">🗑️ Clear Age Verification</button>
+            <button class="btn-dev btn-show" @click="showAgeVerification">
               🎭 Show Age Verification
             </button>
           </div>
@@ -85,10 +73,11 @@
 <script>
 export default {
   name: 'AgeVerification',
+  emits: ['age-verified'],
   data() {
     return {
       ageVerified: null, // null означает "проверяется"
-      isDevelopment: process.env.NODE_ENV === 'development'
+      isDevelopment: process.env.NODE_ENV === 'development',
     }
   },
   mounted() {
@@ -100,7 +89,7 @@ export default {
       // Проверяем localStorage
       try {
         const verified = localStorage.getItem('ageVerified')
-        
+
         if (verified === 'true') {
           this.ageVerified = true
           this.$emit('age-verified')
@@ -114,16 +103,16 @@ export default {
         this.ageVerified = false
       }
     },
-    
+
     verifyAge(isAdult) {
       if (isAdult) {
         // Подтверждаем возраст
         this.ageVerified = true
         localStorage.setItem('ageVerified', 'true')
-        
+
         // Показываем уведомление
         this.$emit('age-verified')
-        
+
         // Добавляем небольшую задержку для плавного перехода
         setTimeout(() => {
           this.$emit('age-verified')
@@ -133,15 +122,15 @@ export default {
         this.redirectToTerms()
       }
     },
-    
+
     redirectToTerms() {
       // Перенаправляем на страницу правил
       this.$router.push('/terms')
-      
+
       // Блокируем доступ к основному сайту
       this.blockAccess()
     },
-    
+
     blockAccess() {
       // Создаем блокирующий экран
       const blocker = document.createElement('div')
@@ -162,13 +151,13 @@ export default {
         padding: 1rem;
         box-sizing: border-box;
       `
-      
+
       // Адаптивный контент для мобильных устройств
       const isMobile = window.innerWidth <= 768
       const titleSize = isMobile ? '1.5rem' : '2rem'
       const textSize = isMobile ? '1rem' : '1.2rem'
       const smallTextSize = isMobile ? '0.875rem' : '1rem'
-      
+
       blocker.innerHTML = `
         <div style="max-width: 90vw;">
           <h1 style="color: #d4af37; font-size: ${titleSize}; margin-bottom: 1rem; line-height: 1.2;">🚫 Access Blocked</h1>
@@ -176,21 +165,21 @@ export default {
           <p style="color: #ccc; font-size: ${smallTextSize}; line-height: 1.3;">Please close this tab and return when you are of legal age.</p>
         </div>
       `
-      
+
       document.body.appendChild(blocker)
-      
+
       // Предотвращаем любые действия
-      document.addEventListener('click', (e) => e.preventDefault(), true)
-      document.addEventListener('keydown', (e) => e.preventDefault(), true)
-      document.addEventListener('touchstart', (e) => e.preventDefault(), true)
-      document.addEventListener('touchmove', (e) => e.preventDefault(), true)
-      document.addEventListener('touchend', (e) => e.preventDefault(), true)
+      document.addEventListener('click', e => e.preventDefault(), true)
+      document.addEventListener('keydown', e => e.preventDefault(), true)
+      document.addEventListener('touchstart', e => e.preventDefault(), true)
+      document.addEventListener('touchmove', e => e.preventDefault(), true)
+      document.addEventListener('touchend', e => e.preventDefault(), true)
     },
-    
+
     clearCookies() {
       // Очищаем localStorage
       localStorage.removeItem('ageVerified')
-      
+
       // Очищаем все cookies для текущего домена
       const cookies = document.cookie.split(';')
       cookies.forEach(cookie => {
@@ -198,42 +187,42 @@ export default {
         const name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie
         document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'
       })
-      
+
       // Сбрасываем состояние
       this.ageVerified = false
-      
+
       // Показываем уведомление
       if (this.$notify) {
         this.$notify({
           type: 'success',
-          message: 'Age verification reset successfully!'
+          message: 'Age verification reset successfully!',
         })
       } else {
         alert('Age verification reset successfully!')
       }
-      
+
       // Обновляем страницу через небольшую задержку
       setTimeout(() => {
         window.location.reload()
       }, 1000)
     },
-    
+
     showAgeVerification() {
       // Принудительно показываем подтверждение возраста
       this.ageVerified = false
       localStorage.removeItem('ageVerified')
-      
+
       // Показываем уведомление
       if (this.$notify) {
         this.$notify({
           type: 'info',
-          message: 'Age verification shown! You can now test the animation.'
+          message: 'Age verification shown! You can now test the animation.',
         })
       } else {
         alert('Age verification shown! You can now test the animation.')
       }
-    }
-  }
+    },
+  },
 }
 </script>
 
@@ -259,8 +248,12 @@ export default {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 /* Main Container */
@@ -272,6 +265,18 @@ export default {
   align-items: center;
   justify-content: center;
   padding: 1rem;
+}
+
+@media (max-width: 640px) {
+  .age-verification-overlay {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .age-verification-overlay {
+    padding: 0.25rem;
+  }
 }
 
 /* Background Fade Animation */
@@ -290,9 +295,9 @@ export default {
   background: linear-gradient(135deg, rgba(31, 41, 55, 0.95), rgba(17, 24, 39, 0.95));
   backdrop-filter: blur(30px);
   border: 2px solid rgba(245, 158, 11, 0.3);
-  border-radius: 2rem;
-  padding: 2rem;
-  max-width: 28rem;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  max-width: 24rem;
   width: 100%;
   text-align: center;
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
@@ -301,13 +306,13 @@ export default {
 
 /* Logo Section */
 .logo-section {
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .logo-container {
-  width: 5rem;
-  height: 5rem;
-  margin: 0 auto 1rem;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 0.75rem;
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.1));
   border: 2px solid rgba(245, 158, 11, 0.3);
   border-radius: 50%;
@@ -318,35 +323,35 @@ export default {
 }
 
 .logo-icon {
-  font-size: 2.5rem;
+  font-size: 2rem;
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
 }
 
 .hotel-title {
   font-family: 'Playfair Display', serif;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: #f59e0b;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.375rem;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .hotel-subtitle {
   color: rgba(255, 255, 255, 0.8);
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 500;
 }
 
 /* Age Question */
 .age-question {
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .question-title {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: white;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -368,20 +373,20 @@ export default {
 .action-buttons {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .btn-verify {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 1rem 1.5rem;
+  gap: 0.5rem;
+  padding: 0.875rem 1.25rem;
   border: none;
-  border-radius: 1rem;
+  border-radius: 0.875rem;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.9rem;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
@@ -426,7 +431,7 @@ export default {
 }
 
 .btn-icon {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
 }
 
 .btn-text {
@@ -435,31 +440,31 @@ export default {
 
 /* Warning Section */
 .warning-section {
-  padding: 1rem;
+  padding: 0.75rem;
   background: rgba(220, 38, 38, 0.1);
   border: 1px solid rgba(220, 38, 38, 0.3);
-  border-radius: 0.75rem;
-  margin-bottom: 1.5rem;
+  border-radius: 0.625rem;
+  margin-bottom: 1.25rem;
 }
 
 .warning-text {
   color: #fca5a5;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   line-height: 1.4;
 }
 
 /* Developer Tools */
 .dev-tools {
-  padding: 1rem;
+  padding: 0.75rem;
   background: rgba(59, 130, 246, 0.1);
   border: 1px solid rgba(59, 130, 246, 0.3);
-  border-radius: 0.75rem;
+  border-radius: 0.625rem;
 }
 
 .dev-title {
   color: #93c5fd;
-  font-size: 0.875rem;
-  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  margin-bottom: 0.625rem;
 }
 
 .dev-buttons {
@@ -545,7 +550,8 @@ export default {
 }
 
 @keyframes logoFloat {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px);
   }
   50% {
@@ -556,46 +562,93 @@ export default {
 /* Responsive Design */
 @media (max-width: 640px) {
   .age-verification-modal {
-    padding: 1.5rem;
+    padding: 1.25rem;
     margin: 0 0.5rem;
+    max-width: 22rem;
   }
-  
+
   .hotel-title {
-    font-size: 1.5rem;
+    font-size: 1.375rem;
   }
-  
+
   .question-title {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
   }
-  
+
   .btn-verify {
-    padding: 0.875rem 1.25rem;
-    font-size: 0.875rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
   }
-  
+
   .logo-container {
-    width: 4rem;
-    height: 4rem;
+    width: 3.5rem;
+    height: 3.5rem;
   }
-  
+
   .logo-icon {
-    font-size: 2rem;
+    font-size: 1.75rem;
+  }
+
+  .logo-section {
+    margin-bottom: 1.25rem;
+  }
+
+  .age-question {
+    margin-bottom: 1.25rem;
+  }
+
+  .action-buttons {
+    margin-bottom: 1.25rem;
+    gap: 0.625rem;
   }
 }
 
 @media (max-width: 375px) {
   .age-verification-modal {
-    padding: 1.25rem;
+    padding: 1rem;
     margin: 0 0.25rem;
+    max-width: 20rem;
   }
-  
+
   .hotel-title {
     font-size: 1.25rem;
   }
-  
+
+  .question-title {
+    font-size: 1rem;
+  }
+
   .btn-verify {
-    padding: 0.75rem 1rem;
+    padding: 0.625rem 0.875rem;
     font-size: 0.8rem;
+  }
+
+  .logo-container {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .logo-icon {
+    font-size: 1.5rem;
+  }
+
+  .logo-section {
+    margin-bottom: 1rem;
+  }
+
+  .age-question {
+    margin-bottom: 1rem;
+  }
+
+  .action-buttons {
+    margin-bottom: 1rem;
+    gap: 0.5rem;
+  }
+
+  .warning-section,
+  .dev-tools {
+    padding: 0.625rem;
+    margin-bottom: 1rem;
   }
 }
 
@@ -604,9 +657,9 @@ export default {
   .btn-verify:hover {
     transform: none;
   }
-  
+
   .btn-verify:active {
     transform: scale(0.98);
   }
 }
-</style> 
+</style>

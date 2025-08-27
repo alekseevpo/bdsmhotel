@@ -13,18 +13,18 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor: ['vue', 'vue-router']
-        }
-      }
-    }
+          vendor: ['vue', 'vue-router'],
+        },
+      },
+    },
   },
   resolve: {
     alias: {
-      '@': resolve(__dirname, 'src')
-    }
+      '@': resolve(__dirname, 'src'),
+    },
   },
   server: {
     port: 3000,
-    host: true
-  }
-}) 
+    host: true,
+  },
+})

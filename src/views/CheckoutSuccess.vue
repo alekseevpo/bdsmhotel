@@ -9,7 +9,10 @@
       <div v-if="loading" class="text-center text-gray-400">Loading details...</div>
       <div v-else-if="error" class="text-center text-red-400">{{ error }}</div>
 
-      <div v-else class="bg-bdsm-dark/50 backdrop-blur-sm border border-bdsm-gold/20 rounded-xl p-6">
+      <div
+        v-else
+        class="bg-bdsm-dark/50 backdrop-blur-sm border border-bdsm-gold/20 rounded-xl p-6"
+      >
         <div class="space-y-3 text-white">
           <div class="flex justify-between text-sm">
             <span>Session ID</span>
@@ -17,11 +20,16 @@
           </div>
           <div class="flex justify-between">
             <span>Status</span>
-            <span class="font-semibold text-bdsm-gold capitalize">{{ session.payment_status }}</span>
+            <span class="font-semibold text-bdsm-gold capitalize">{{
+              session.payment_status
+            }}</span>
           </div>
           <div class="flex justify-between">
             <span>Amount</span>
-            <span class="font-semibold text-bdsm-gold">{{ (session.amount_total / 100).toFixed(2) }} {{ session.currency?.toUpperCase() }}</span>
+            <span class="font-semibold text-bdsm-gold"
+              >{{ (session.amount_total / 100).toFixed(2) }}
+              {{ session.currency?.toUpperCase() }}</span
+            >
           </div>
           <div class="flex justify-between">
             <span>Email</span>
@@ -32,10 +40,16 @@
         <div v-if="session.line_items?.length" class="mt-6">
           <h3 class="text-lg font-elegant font-bold text-bdsm-gold mb-3">Items</h3>
           <ul class="space-y-2">
-            <li v-for="item in session.line_items" :key="item.id" class="flex items-center justify-between text-sm text-gray-200">
+            <li
+              v-for="item in session.line_items"
+              :key="item.id"
+              class="flex items-center justify-between text-sm text-gray-200"
+            >
               <span class="truncate mr-4">{{ item.description }}</span>
               <span class="text-gray-400">x{{ item.quantity }}</span>
-              <span class="font-semibold text-white">{{ (item.amount_total / 100).toFixed(2) }} {{ item.currency?.toUpperCase() }}</span>
+              <span class="font-semibold text-white"
+                >{{ (item.amount_total / 100).toFixed(2) }} {{ item.currency?.toUpperCase() }}</span
+              >
             </li>
           </ul>
         </div>
@@ -55,7 +69,7 @@ export default {
     return {
       loading: true,
       error: '',
-      session: null
+      session: null,
     }
   },
   async mounted() {
@@ -65,7 +79,9 @@ export default {
         this.error = 'Missing session_id in URL'
         return
       }
-      const res = await fetch(`/api/get-checkout-session?session_id=${encodeURIComponent(sessionId)}`)
+      const res = await fetch(
+        `/api/get-checkout-session?session_id=${encodeURIComponent(sessionId)}`
+      )
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Failed to load session')
       this.session = data
@@ -74,6 +90,6 @@ export default {
     } finally {
       this.loading = false
     }
-  }
+  },
 }
-</script> 
+</script>

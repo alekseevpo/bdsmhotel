@@ -2,18 +2,18 @@
   <div id="app" class="min-h-screen bg-bdsm-dark">
     <!-- Age Verification -->
     <AgeVerification @age-verified="handleAgeVerified" />
-    
+
     <!-- Video Background -->
     <VideoBackground ref="videoBackground" />
-    
+
     <Navigation />
     <main>
       <router-view />
     </main>
     <CookieBanner />
-    <Footer />
-    <SettingsGear @toggle-video="handleVideoToggle" />
-    
+    <SiteFooter />
+    <SettingsGear ref="settingsGear" @toggle-video="handleVideoToggle" />
+
     <!-- Vercel Analytics Component -->
     <VercelAnalytics />
   </div>
@@ -21,7 +21,7 @@
 
 <script>
 import Navigation from './components/Navigation.vue'
-import Footer from './components/Footer.vue'
+import SiteFooter from './components/Footer.vue'
 import CookieBanner from './components/CookieBanner.vue'
 import SettingsGear from './components/SettingsGear.vue'
 import VideoBackground from './components/VideoBackground.vue'
@@ -32,23 +32,28 @@ export default {
   name: 'App',
   components: {
     Navigation,
-    Footer,
+    SiteFooter,
     CookieBanner,
     SettingsGear,
     VideoBackground,
     AgeVerification,
-    VercelAnalytics
+    VercelAnalytics,
+  },
+  mounted() {
+    console.log('🚀 App.vue mounted')
+    console.log('🚀 Current route:', this.$route.path)
+    console.log('🚀 Router available:', !!this.$router)
   },
   methods: {
     handleVideoToggle(enabled) {
       // Передаем событие в VideoBackground
       this.$refs.videoBackground?.toggleVideo(enabled)
     },
-    
+
     handleAgeVerified() {
       // Возраст подтвержден, можно показать уведомление
       console.log('Age verified successfully')
-    }
-  }
+    },
+  },
 }
-</script> 
+</script>

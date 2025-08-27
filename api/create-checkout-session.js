@@ -7,7 +7,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ok: true,
       envLoaded: !!process.env.STRIPE_SECRET_KEY,
-      mode: process.env.NODE_ENV || 'development'
+      mode: process.env.NODE_ENV || 'development',
     })
   }
 
@@ -38,23 +38,26 @@ export default async function handler(req, res) {
             currency: 'eur',
             product_data: {
               name: itemName || 'Luxury BDSM Hotel Booking',
-              description: description || 'Room booking'
+              description: description || 'Room booking',
             },
-            unit_amount: Math.max(50, Math.round((amountEuro || 1) * 100))
+            unit_amount: Math.max(50, Math.round((amountEuro || 1) * 100)),
           },
-          quantity
-        }
+          quantity,
+        },
       ],
       customer_email: customerEmail || undefined,
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/checkout/cancel`
+      cancel_url: `${origin}/checkout/cancel`,
     })
 
     return res.status(200).json({ url: session.url })
   } catch (error) {
     console.error('Stripe error:', error)
     const message = error?.message || 'Failed to create checkout session'
-    const payload = process.env.NODE_ENV === 'production' ? { error: message } : { error: message, stack: String(error?.stack || '') }
+    const payload =
+      process.env.NODE_ENV === 'production'
+        ? { error: message }
+        : { error: message, stack: String(error?.stack || '') }
     return res.status(500).json(payload)
   }
-} 
+}

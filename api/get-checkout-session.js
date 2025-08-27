@@ -41,9 +41,9 @@ export default async function handler(req, res) {
         currency: item.currency,
         price: {
           unit_amount: item.price?.unit_amount || null,
-          currency: item.price?.currency || null
-        }
-      }))
+          currency: item.price?.currency || null,
+        },
+      })),
     }
 
     return res.status(200).json(response)
@@ -52,4 +52,4 @@ export default async function handler(req, res) {
     const message = error?.message || 'Failed to retrieve session'
     return res.status(500).json({ error: message })
   }
-} 
+}

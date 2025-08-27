@@ -1,72 +1,112 @@
 <template>
-  <section v-if="activeStats.length > 0 || activeAdditionalStats.length > 0" class="py-12 px-4 relative z-10">
+  <section
+    v-if="activeStats.length > 0 || activeAdditionalStats.length > 0"
+    class="py-12 px-4 relative z-10"
+  >
     <div class="max-w-7xl mx-auto">
-              <div class="bg-black/40 backdrop-blur-md border border-bdsm-gold/30 rounded-2xl p-8 relative overflow-hidden">
-          <!-- Decorative corner elements -->
-          <div class="absolute top-0 left-0 w-8 h-8 border-l-2 border-t-2 border-bdsm-gold/40 rounded-tl-2xl"></div>
-          <div class="absolute top-0 right-0 w-8 h-8 border-r-2 border-t-2 border-bdsm-gold/40 rounded-tr-2xl"></div>
-          <div class="absolute bottom-0 left-0 w-8 h-8 border-l-2 border-b-2 border-bdsm-gold/40 rounded-bl-2xl"></div>
-          <div class="absolute bottom-0 right-0 w-8 h-8 border-r-2 border-b-2 border-bdsm-gold/40 rounded-br-2xl"></div>
-          
-          <h2 class="section-title text-center text-bdsm-gold mb-4">{{ contentSettings.stats?.title || 'By the Numbers' }}</h2>
+      <div
+        class="bg-black/40 backdrop-blur-md border border-bdsm-gold/30 rounded-2xl p-8 relative overflow-hidden"
+      >
+        <!-- Decorative corner elements -->
+        <div
+          class="absolute top-0 left-0 w-8 h-8 border-l-2 border-t-2 border-bdsm-gold/40 rounded-tl-2xl"
+        ></div>
+        <div
+          class="absolute top-0 right-0 w-8 h-8 border-r-2 border-t-2 border-bdsm-gold/40 rounded-tr-2xl"
+        ></div>
+        <div
+          class="absolute bottom-0 left-0 w-8 h-8 border-l-2 border-b-2 border-bdsm-gold/40 rounded-bl-2xl"
+        ></div>
+        <div
+          class="absolute bottom-0 right-0 w-8 h-8 border-r-2 border-b-2 border-bdsm-gold/40 rounded-br-2xl"
+        ></div>
+
+        <h2 class="section-title text-center text-bdsm-gold mb-4">
+          {{ contentSettings.stats?.title || 'By the Numbers' }}
+        </h2>
         <p class="text-xl text-white text-center mb-12 max-w-3xl mx-auto italic">
-          {{ contentSettings.stats?.subtitle || 'Discover why we\'re the leading choice for luxury BDSM experiences worldwide.' }}
+          {{
+            contentSettings.stats?.subtitle ||
+            "Discover why we're the leading choice for luxury BDSM experiences worldwide."
+          }}
         </p>
-      
-      <!-- Main Stats -->
-      <div v-if="activeStats.length > 0" class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div 
-          v-for="stat in activeStats" 
-          :key="stat.id"
-          class="stat-card text-center group hover:scale-105 transition-all duration-500 relative overflow-hidden"
-        >
-          <!-- Hover effect border -->
-          <div class="absolute inset-0 rounded-xl bg-gradient-to-r from-bdsm-gold/0 via-bdsm-gold/20 to-bdsm-gold/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-          <!-- Stylish Badge Instead of Circle -->
-          <div class="stat-badge-wrapper mb-6">
-            <div :class="['stat-badge', 'stat-badge-' + stat.color, 'group-hover:stat-badge-' + stat.color + '-hover']">
-              <component :is="getIcon(stat.icon)" class="w-6 h-6" />
-            </div>
-          </div>
-          
-          <div class="mb-4">
-            <div class="text-4xl font-elegant font-bold text-bdsm-gold mb-2">
-              <span class="counter" :data-target="stat.value">0</span>
-              <span v-if="stat.suffix" class="text-2xl">{{ stat.suffix }}</span>
-            </div>
-            <h3 class="text-xl font-semibold text-white">{{ stat.label }}</h3>
-          </div>
-          
-          <p class="text-gray-300 text-sm">{{ stat.description }}</p>
-        </div>
-      </div>
-      
-      <!-- Additional Info with Stylish Badges -->
-      <div v-if="activeAdditionalStats.length > 0" class="mt-16 text-center">
-        <div class="grid md:grid-cols-3 gap-8">
-          <div 
-            v-for="stat in activeAdditionalStats" 
+
+        <!-- Main Stats -->
+        <div v-if="activeStats.length > 0" class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div
+            v-for="stat in activeStats"
             :key="stat.id"
-            class="additional-stat-card text-center group hover:scale-105 transition-all duration-500"
+            class="stat-card text-center group hover:scale-105 transition-all duration-500 relative overflow-hidden"
           >
-            <div class="stat-badge-wrapper mb-4">
-              <div :class="['stat-badge', 'stat-badge-' + stat.color, 'stat-badge-sm', 'group-hover:stat-badge-' + stat.color + '-hover']">
-                <component :is="getAdditionalIcon(stat.id)" class="w-5 h-5" />
+            <!-- Hover effect border -->
+            <div
+              class="absolute inset-0 rounded-xl bg-gradient-to-r from-bdsm-gold/0 via-bdsm-gold/20 to-bdsm-gold/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+            ></div>
+            <!-- Stylish Badge Instead of Circle -->
+            <div class="stat-badge-wrapper mb-6">
+              <div
+                :class="[
+                  'stat-badge',
+                  'stat-badge-' + stat.color,
+                  'group-hover:stat-badge-' + stat.color + '-hover',
+                ]"
+              >
+                <component :is="getIcon(stat.icon)" class="w-6 h-6" />
               </div>
             </div>
-            <div class="text-3xl font-elegant font-bold text-bdsm-gold mb-2">{{ stat.value }}</div>
-            <p class="text-white">{{ stat.label }}</p>
+
+            <div class="mb-4">
+              <div class="text-4xl font-elegant font-bold text-bdsm-gold mb-2">
+                <span class="counter" :data-target="stat.value">0</span>
+                <span v-if="stat.suffix" class="text-2xl">{{ stat.suffix }}</span>
+              </div>
+              <h3 class="text-xl font-semibold text-white">{{ stat.label }}</h3>
+            </div>
+
+            <p class="text-gray-300 text-sm">{{ stat.description }}</p>
           </div>
         </div>
-      </div>
-      
-      <!-- Debug Info (only in development) -->
-      <div v-if="isDev" class="mt-8 p-4 bg-gray-800 rounded text-xs text-gray-400">
-        <div>Debug: {{ activeStats.length }} main stats, {{ activeAdditionalStats.length }} additional stats</div>
-        <div v-for="stat in activeStats" :key="stat.id" class="mt-1">
-          {{ stat.label }}: {{ stat.value }}{{ stat.suffix }} ({{ stat.isActive ? 'Active' : 'Inactive' }})
+
+        <!-- Additional Info with Stylish Badges -->
+        <div v-if="activeAdditionalStats.length > 0" class="mt-16 text-center">
+          <div class="grid md:grid-cols-3 gap-8">
+            <div
+              v-for="stat in activeAdditionalStats"
+              :key="stat.id"
+              class="additional-stat-card text-center group hover:scale-105 transition-all duration-500"
+            >
+              <div class="stat-badge-wrapper mb-4">
+                <div
+                  :class="[
+                    'stat-badge',
+                    'stat-badge-' + stat.color,
+                    'stat-badge-sm',
+                    'group-hover:stat-badge-' + stat.color + '-hover',
+                  ]"
+                >
+                  <component :is="getAdditionalIcon(stat.id)" class="w-5 h-5" />
+                </div>
+              </div>
+              <div class="text-3xl font-elegant font-bold text-bdsm-gold mb-2">
+                {{ stat.value }}
+              </div>
+              <p class="text-white">{{ stat.label }}</p>
+            </div>
+          </div>
         </div>
-      </div>
+
+        <!-- Debug Info (only in development) -->
+        <div v-if="isDev" class="mt-8 p-4 bg-gray-800 rounded text-xs text-gray-400">
+          <div>
+            Debug: {{ activeStats.length }} main stats,
+            {{ activeAdditionalStats.length }} additional stats
+          </div>
+          <div v-for="stat in activeStats" :key="stat.id" class="mt-1">
+            {{ stat.label }}: {{ stat.value }}{{ stat.suffix }} ({{
+              stat.isActive ? 'Active' : 'Inactive'
+            }})
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -80,122 +120,94 @@ import { h } from 'vue'
 // Icon components for main stats
 const GuestIcon = {
   render() {
-    return h(
-      'svg',
-      { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      [
-        h('path', {
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round',
-          'stroke-width': '2',
-          d: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z'
-        })
-      ]
-    )
-  }
+    return h('svg', { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' }, [
+      h('path', {
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        'stroke-width': '2',
+        d: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z',
+      }),
+    ])
+  },
 }
 
 const SatisfactionIcon = {
   render() {
-    return h(
-      'svg',
-      { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      [
-        h('path', {
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round',
-          'stroke-width': '2',
-          d: 'M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
-        })
-      ]
-    )
-  }
+    return h('svg', { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' }, [
+      h('path', {
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        'stroke-width': '2',
+        d: 'M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+      }),
+    ])
+  },
 }
 
 const RoomIcon = {
   render() {
-    return h(
-      'svg',
-      { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      [
-        h('path', {
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round',
-          'stroke-width': '2',
-          d: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4'
-        })
-      ]
-    )
-  }
+    return h('svg', { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' }, [
+      h('path', {
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        'stroke-width': '2',
+        d: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+      }),
+    ])
+  },
 }
 
 const CalendarIcon = {
   render() {
-    return h(
-      'svg',
-      { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      [
-        h('path', {
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round',
-          'stroke-width': '2',
-          d: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z'
-        })
-      ]
-    )
-  }
+    return h('svg', { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' }, [
+      h('path', {
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        'stroke-width': '2',
+        d: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
+      }),
+    ])
+  },
 }
 
 // Icon components for additional stats
 const SupportIcon = {
   render() {
-    return h(
-      'svg',
-      { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      [
-        h('path', {
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round',
-          'stroke-width': '2',
-          d: 'M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z'
-        })
-      ]
-    )
-  }
+    return h('svg', { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' }, [
+      h('path', {
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        'stroke-width': '2',
+        d: 'M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z',
+      }),
+    ])
+  },
 }
 
 const DiscretionIcon = {
   render() {
-    return h(
-      'svg',
-      { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      [
-        h('path', {
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round',
-          'stroke-width': '2',
-          d: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z'
-        })
-      ]
-    )
-  }
+    return h('svg', { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' }, [
+      h('path', {
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        'stroke-width': '2',
+        d: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+      }),
+    ])
+  },
 }
 
 const RatingIcon = {
   render() {
-    return h(
-      'svg',
-      { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' },
-      [
-        h('path', {
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round',
-          'stroke-width': '2',
-          d: 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z'
-        })
-      ]
-    )
-  }
+    return h('svg', { fill: 'none', stroke: 'currentColor', viewBox: '0 0 24 24' }, [
+      h('path', {
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        'stroke-width': '2',
+        d: 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z',
+      }),
+    ])
+  },
 }
 
 export default {
@@ -206,17 +218,17 @@ export default {
       activeAdditionalStats: [],
       storageCheckInterval: null,
       isDev: import.meta.env.DEV,
-      contentSettings: {}
+      contentSettings: {},
     }
   },
   mounted() {
     this.loadStats()
     this.loadContentSettings()
     this.animateCounters()
-    
+
     // Listen for storage changes to update stats in real-time
     window.addEventListener('storage', this.handleStorageChange)
-    
+
     // Also check for changes periodically (for same-tab updates)
     this.storageCheckInterval = setInterval(() => {
       this.loadStats()
@@ -233,13 +245,6 @@ export default {
     loadStats() {
       this.activeStats = getActiveStats()
       this.activeAdditionalStats = getActiveAdditionalStats()
-      
-      // Debug logging
-      console.log('Stats component - Loaded stats:', {
-        activeStats: this.activeStats,
-        activeAdditionalStats: this.activeAdditionalStats,
-        totalActive: this.activeStats.length + this.activeAdditionalStats.length
-      })
     },
     loadContentSettings() {
       this.contentSettings = loadContentSettings()
@@ -249,7 +254,7 @@ export default {
         guest: GuestIcon,
         satisfaction: SatisfactionIcon,
         room: RoomIcon,
-        calendar: CalendarIcon
+        calendar: CalendarIcon,
       }
       return icons[iconName] || GuestIcon
     },
@@ -257,19 +262,19 @@ export default {
       const icons = {
         support: SupportIcon,
         discretion: DiscretionIcon,
-        rating: RatingIcon
+        rating: RatingIcon,
       }
       return icons[statId] || SupportIcon
     },
     animateCounters() {
       const counters = document.querySelectorAll('.counter')
-      
+
       counters.forEach(counter => {
         const target = parseInt(counter.getAttribute('data-target'))
         const duration = 2000 // 2 seconds
         const increment = target / (duration / 16) // 60fps
         let current = 0
-        
+
         const updateCounter = () => {
           current += increment
           if (current < target) {
@@ -279,7 +284,7 @@ export default {
             counter.textContent = target
           }
         }
-        
+
         updateCounter()
       })
     },
@@ -287,8 +292,8 @@ export default {
       if (event.key === 'activeStats' || event.key === 'activeAdditionalStats') {
         this.loadStats()
       }
-    }
-  }
+    },
+  },
 }
 </script>
 
@@ -405,10 +410,10 @@ export default {
     width: 70px;
     height: 70px;
   }
-  
+
   .stat-badge-sm {
     width: 50px;
     height: 50px;
   }
 }
-</style> 
+</style>

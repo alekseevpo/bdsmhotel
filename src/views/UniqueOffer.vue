@@ -1,14 +1,17 @@
 <template>
   <div class="pt-16">
     <!-- Hero Section -->
-    <section class="py-20 px-4 bg-gradient-to-r from-bdsm-dark/90 via-bdsm-purple/30 to-bdsm-dark/90 backdrop-blur-sm">
+    <section
+      class="py-20 px-4 bg-gradient-to-r from-bdsm-dark/90 via-bdsm-purple/30 to-bdsm-dark/90 backdrop-blur-sm"
+    >
       <div class="max-w-4xl mx-auto text-center">
         <div class="mb-6">
           <div class="text-8xl mb-4 animate-bounce">🎁</div>
           <h1 class="section-title">Exclusive Offer Just For You!</h1>
         </div>
         <p class="text-xl text-white mb-8">
-          Congratulations! You've discovered our special gift. This exclusive offer is tailored specifically for you and won't be available again.
+          Congratulations! You've discovered our special gift. This exclusive offer is tailored
+          specifically for you and won't be available again.
         </p>
         <div class="bg-bdsm-gold/20 border border-bdsm-gold/30 rounded-xl p-6 mb-8">
           <h2 class="text-2xl font-elegant font-bold text-bdsm-gold mb-4">
@@ -26,27 +29,37 @@
         <h2 class="text-3xl md:text-4xl font-elegant font-bold text-bdsm-gold mb-12 text-center">
           What Makes This Special?
         </h2>
-        
+
         <div class="grid md:grid-cols-3 gap-8">
           <!-- Feature 1 -->
-          <div class="text-center p-6 bg-bdsm-dark/50 backdrop-blur-sm border border-bdsm-gold/20 rounded-xl hover:border-bdsm-gold/40 transition-all duration-300">
+          <div
+            class="text-center p-6 bg-bdsm-dark/50 backdrop-blur-sm border border-bdsm-gold/20 rounded-xl hover:border-bdsm-gold/40 transition-all duration-300"
+          >
             <div class="text-4xl mb-4">🌟</div>
             <h3 class="text-xl font-bold text-white mb-3">Exclusive Access</h3>
-            <p class="text-gray-300">This offer is only available to special visitors who discover our gift button.</p>
+            <p class="text-gray-300">
+              This offer is only available to special visitors who discover our gift button.
+            </p>
           </div>
-          
+
           <!-- Feature 2 -->
-          <div class="text-center p-6 bg-bdsm-dark/50 backdrop-blur-sm border border-bdsm-gold/20 rounded-xl hover:border-bdsm-gold/40 transition-all duration-300">
+          <div
+            class="text-center p-6 bg-bdsm-dark/50 backdrop-blur-sm border border-bdsm-gold/20 rounded-xl hover:border-bdsm-gold/40 transition-all duration-300"
+          >
             <div class="text-4xl mb-4">💎</div>
             <h3 class="text-xl font-bold text-white mb-3">Premium Experience</h3>
             <p class="text-gray-300">Upgrade to our premium rooms with this exclusive discount.</p>
           </div>
-          
+
           <!-- Feature 3 -->
-          <div class="text-center p-6 bg-bdsm-dark/50 backdrop-blur-sm border border-bdsm-gold/20 rounded-xl hover:border-bdsm-gold/40 transition-all duration-300">
+          <div
+            class="text-center p-6 bg-bdsm-dark/50 backdrop-blur-sm border border-bdsm-gold/20 rounded-xl hover:border-bdsm-gold/40 transition-all duration-300"
+          >
             <div class="text-4xl mb-4">🎭</div>
             <h3 class="text-xl font-bold text-white mb-3">Personal Touch</h3>
-            <p class="text-gray-300">Our staff will know you're a special guest and provide extra attention.</p>
+            <p class="text-gray-300">
+              Our staff will know you're a special guest and provide extra attention.
+            </p>
           </div>
         </div>
       </div>
@@ -58,29 +71,51 @@
         <h2 class="text-3xl md:text-4xl font-elegant font-bold text-bdsm-gold mb-12 text-center">
           How to Claim Your Gift
         </h2>
-        
+
         <div class="space-y-6">
           <div class="flex items-start space-x-4">
-            <div class="flex-shrink-0 w-8 h-8 bg-bdsm-gold text-bdsm-dark rounded-full flex items-center justify-center font-bold">1</div>
+            <div
+              class="flex-shrink-0 w-8 h-8 bg-bdsm-gold text-bdsm-dark rounded-full flex items-center justify-center font-bold"
+            >
+              1
+            </div>
             <div>
               <h3 class="text-lg font-semibold text-white mb-2">Book Your Room</h3>
-              <p class="text-gray-300">Choose any room from our exclusive collection and proceed to booking.</p>
+              <p class="text-gray-300">
+                Choose any room from our exclusive collection and proceed to booking.
+              </p>
             </div>
           </div>
-          
+
           <div class="flex items-start space-x-4">
-            <div class="flex-shrink-0 w-8 h-8 bg-bdsm-gold text-bdsm-dark rounded-full flex items-center justify-center font-bold">2</div>
+            <div
+              class="flex-shrink-0 w-8 h-8 bg-bdsm-gold text-bdsm-dark rounded-full flex items-center justify-center font-bold"
+            >
+              2
+            </div>
             <div>
               <h3 class="text-lg font-semibold text-white mb-2">Apply Code</h3>
-              <p class="text-gray-300">Use the code <span class="bg-bdsm-gold/20 text-bdsm-gold px-2 py-1 rounded font-mono">GIFT25</span> during checkout.</p>
+              <p class="text-gray-300">
+                Use the code
+                <span class="bg-bdsm-gold/20 text-bdsm-gold px-2 py-1 rounded font-mono"
+                  >GIFT25</span
+                >
+                during checkout.
+              </p>
             </div>
           </div>
-          
+
           <div class="flex items-start space-x-4">
-            <div class="flex-shrink-0 w-8 h-8 bg-bdsm-gold text-bdsm-dark rounded-full flex items-center justify-center font-bold">3</div>
+            <div
+              class="flex-shrink-0 w-8 h-8 bg-bdsm-gold text-bdsm-dark rounded-full flex items-center justify-center font-bold"
+            >
+              3
+            </div>
             <div>
               <h3 class="text-lg font-semibold text-white mb-2">Enjoy Your Stay</h3>
-              <p class="text-gray-300">Experience luxury and pleasure with your exclusive discount applied.</p>
+              <p class="text-gray-300">
+                Experience luxury and pleasure with your exclusive discount applied.
+              </p>
             </div>
           </div>
         </div>
@@ -104,10 +139,11 @@
             🎯 Book Now
           </router-link>
         </div>
-        
+
         <div class="mt-8 p-4 bg-bdsm-gold/10 border border-bdsm-gold/30 rounded-xl">
           <p class="text-white text-sm">
-            <span class="text-bdsm-gold font-semibold">Limited Time:</span> This offer expires in 24 hours from when you discovered it.
+            <span class="text-bdsm-gold font-semibold">Limited Time:</span> This offer expires in 24
+            hours from when you discovered it.
           </p>
         </div>
       </div>
@@ -138,12 +174,12 @@ export default {
   mounted() {
     // Track that user accessed the unique offer
     console.log('🎁 User accessed unique offer page')
-    
+
     // You can add analytics tracking here
     if (window.va) {
       window.va('send', 'event', 'unique_offer', 'page_viewed')
     }
-  }
+  },
 }
 </script>
 
@@ -166,7 +202,11 @@ export default {
 }
 
 @keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
     transform: translateY(0);
   }
   40% {
@@ -176,4 +216,4 @@ export default {
     transform: translateY(-5px);
   }
 }
-</style> 
+</style>

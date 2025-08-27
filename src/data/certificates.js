@@ -19,10 +19,10 @@ export const certificates = [
       'Beginner friendly',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/fetish-room-cert/400/300',
-    category: 'beginner'
+    category: 'beginner',
   },
   {
     id: 'fetish-room-2h',
@@ -45,10 +45,10 @@ export const certificates = [
       '20% discount',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/fetish-room-2h-cert/400/300',
-    category: 'beginner'
+    category: 'beginner',
   },
 
   // Midnight Room Certificates
@@ -71,10 +71,10 @@ export const certificates = [
       'Premium experience',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/midnight-room-cert/400/300',
-    category: 'luxury'
+    category: 'luxury',
   },
   {
     id: 'midnight-room-4h',
@@ -97,10 +97,10 @@ export const certificates = [
       '20% discount',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/midnight-room-4h-cert/400/300',
-    category: 'luxury'
+    category: 'luxury',
   },
 
   // Fantasy Tale Room Certificates
@@ -123,10 +123,10 @@ export const certificates = [
       'Themed experience',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/fantasy-tale-cert/400/300',
-    category: 'themed'
+    category: 'themed',
   },
   {
     id: 'fantasy-tale-6h',
@@ -149,10 +149,10 @@ export const certificates = [
       '23% discount',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/fantasy-tale-6h-cert/400/300',
-    category: 'themed'
+    category: 'themed',
   },
 
   // Dungeon Master Room Certificates
@@ -176,10 +176,10 @@ export const certificates = [
       'Professional equipment',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/dungeon-master-cert/400/300',
-    category: 'advanced'
+    category: 'advanced',
   },
   {
     id: 'dungeon-master-8h',
@@ -203,10 +203,10 @@ export const certificates = [
       'Professional equipment',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/dungeon-master-8h-cert/400/300',
-    category: 'advanced'
+    category: 'advanced',
   },
 
   // Suspension Room Certificates
@@ -230,10 +230,10 @@ export const certificates = [
       'Safety equipment included',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/suspension-room-cert/400/300',
-    category: 'specialty'
+    category: 'specialty',
   },
   {
     id: 'suspension-room-3h',
@@ -257,10 +257,10 @@ export const certificates = [
       'Safety equipment included',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/suspension-room-3h-cert/400/300',
-    category: 'specialty'
+    category: 'specialty',
   },
 
   // Custom Room Certificates
@@ -284,10 +284,10 @@ export const certificates = [
       'Flexible booking',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/custom-room-cert/400/300',
-    category: 'flexible'
+    category: 'flexible',
   },
 
   // Unique Adventure Certificates
@@ -296,7 +296,8 @@ export const certificates = [
     roomId: 'unique-adventure',
     name: 'Unique Adventure: Sex Quest Game',
     type: 'adventure',
-    description: 'Interactive sex quest game designed to awaken new sensations and create unforgettable experiences for couples',
+    description:
+      'Interactive sex quest game designed to awaken new sensations and create unforgettable experiences for couples',
     shortDescription: 'Interactive sex quest game for couples',
     price: 500,
     originalPrice: 500,
@@ -313,7 +314,7 @@ export const certificates = [
       'Special equipment included',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/unique-adventure-cert/400/300',
     category: 'premium',
@@ -321,7 +322,7 @@ export const certificates = [
     maxParticipants: 2,
     difficulty: 'customizable',
     includesEquipment: true,
-    includesGameMaster: true
+    includesGameMaster: true,
   },
   {
     id: 'unique-adventure-premium',
@@ -346,7 +347,7 @@ export const certificates = [
       'Champagne service',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/unique-adventure-premium-cert/400/300',
     category: 'premium',
@@ -355,14 +356,15 @@ export const certificates = [
     difficulty: 'customizable',
     includesEquipment: true,
     includesGameMaster: true,
-    includesChampagne: true
+    includesChampagne: true,
   },
   {
     id: 'unique-adventure-custom',
     roomId: 'unique-adventure',
     name: 'Unique Adventure: Custom Quest',
     type: 'adventure',
-    description: 'Fully customized sex quest experience tailored to your specific fantasies and desires',
+    description:
+      'Fully customized sex quest experience tailored to your specific fantasies and desires',
     shortDescription: 'Fully customized quest experience',
     price: 1200,
     originalPrice: 1200,
@@ -381,7 +383,7 @@ export const certificates = [
       'Photo session included',
       'Personalized message',
       'Email delivery',
-      'Exclusive NFT artwork'
+      'Exclusive NFT artwork',
     ],
     image: 'https://picsum.photos/seed/unique-adventure-custom-cert/400/300',
     category: 'premium',
@@ -391,23 +393,23 @@ export const certificates = [
     includesEquipment: true,
     includesGameMaster: true,
     includesChampagne: true,
-    includesPhotoSession: true
-  }
+    includesPhotoSession: true,
+  },
 ]
 
-export const getCertificateById = (id) => {
+export const getCertificateById = id => {
   return certificates.find(cert => cert.id === id)
 }
 
-export const getCertificatesByRoomId = (roomId) => {
+export const getCertificatesByRoomId = roomId => {
   return certificates.filter(cert => cert.roomId === roomId)
 }
 
-export const getCertificatesByType = (type) => {
+export const getCertificatesByType = type => {
   return certificates.filter(cert => cert.type === type)
 }
 
-export const getCertificatesByCategory = (category) => {
+export const getCertificatesByCategory = category => {
   return certificates.filter(cert => cert.category === category)
 }
 
@@ -425,4 +427,4 @@ export const getCertificatesByPriceRange = (minPrice, maxPrice) => {
 
 export const getPremiumCertificates = () => {
   return certificates.filter(cert => cert.category === 'premium')
-} 
+}

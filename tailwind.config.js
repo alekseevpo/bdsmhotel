@@ -1,9 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{vue,js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{vue,js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
@@ -11,11 +8,11 @@ export default {
         'bdsm-dark': '#1a1a1a',
         'bdsm-gold': '#D4AF37',
         'bdsm-purple': '#4B0082',
-        'bdsm-burgundy': '#800020'
+        'bdsm-burgundy': '#800020',
       },
       fontFamily: {
-        'elegant': ['Playfair Display', 'serif'],
-        'modern': ['Inter', 'sans-serif']
+        elegant: ['Playfair Display', 'serif'],
+        modern: ['Inter', 'sans-serif'],
       },
       boxShadow: {
         '3xl': '0 35px 60px -12px rgba(0, 0, 0, 0.25)',
@@ -34,9 +31,9 @@ export default {
         slideUp: {
           '0%': { transform: 'translateY(20px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
-        }
-      }
+        },
+      },
     },
   },
   plugins: [],
-} 
+}
